@@ -1,0 +1,6 @@
+{
+  "name": "ARKAS SMP Negeri 7 Sentani 2027",
+  "description": "Aplikasi Perencanaan RKAS berbasis Rapor Pendidikan untuk SMP Negeri 7 Sentani Tahun 2027",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
