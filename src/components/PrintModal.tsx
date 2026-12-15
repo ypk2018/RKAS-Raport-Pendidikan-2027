@@ -26,7 +26,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
   };
 
   const handleExportCsv = () => {
-    const headers = ['No', 'Kegiatan Benahi', 'Penjelasan Implementasi', 'Kegiatan ARKAS', 'Uraian Kegiatan ARKAS', 'Bulan', 'Jumlah', 'Satuan', 'Harga Satuan', 'Total'];
+    const headers = ['No', 'Kegiatan Benahi', 'Penjelasan Implementasi Kegiatan', 'Kegiatan ARKAS', 'Uraian Kegiatan ARKAS', 'Bulan Dianggarkan', 'Jumlah', 'Satuan', 'Harga Satuan', 'Total'];
     const rows = rkasItems.map((item, idx) => [
       idx + 1,
       `"${item.kegiatanBenahi}"`,
@@ -76,12 +76,12 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
         }
       `}</style>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-8 max-h-[90vh] flex flex-col print-container">
-        {/* Modal Header */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-7xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-8 max-h-[92vh] flex flex-col print-container">
+        {/* Modal Header Actions */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              Pratinjau Lembar Kerja Rancangan ARKAS (F4 Landscape - Margin 1.25 cm)
+              Format Lembar Kerja Rancangan ARKAS (F4 Landscape - Margin 1.25 cm)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {SCHOOL_INFO.name} — NPSN: {SCHOOL_INFO.npsn} (Tahun Anggaran 2027)
@@ -111,37 +111,76 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
           </div>
         </div>
 
-        {/* Printable Area */}
-        <div className="flex-1 overflow-y-auto py-6 space-y-6 text-slate-900 dark:text-slate-100 print:text-black">
-          <div className="text-center space-y-1">
-            <h2 className="text-xl font-extrabold uppercase">LEMBAR KERJA RANCANGAN ARKAS</h2>
-            <h3 className="text-sm font-bold">{SCHOOL_INFO.name} (NPSN: {SCHOOL_INFO.npsn})</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400">
-              Rujukan Rencana Kegiatan dan Anggaran Sekolah (RKAS) Tahun 2027 Berbasis Rapor Pendidikan {SCHOOL_INFO.tahunRujukan}
-            </p>
+        {/* Printable Area - Exact Template Matching */}
+        <div className="flex-1 overflow-y-auto py-4 space-y-4 text-slate-900 dark:text-slate-100 print:text-black">
+          {/* Top Title & Badge */}
+          <div className="flex items-start justify-between border-b pb-3 border-slate-300 dark:border-slate-700">
+            <div className="space-y-1 text-xs text-slate-700 dark:text-slate-300 max-w-4xl">
+              <div className="text-center font-extrabold text-sm underline tracking-wide uppercase mb-3 text-slate-900 dark:text-white">
+                LEMBAR KERJA RANCANGAN ARKAS
+              </div>
+              <p>- Lembar ini digunakan untuk membantu Satuan Pendidikan merencanakan penggunaan <b>kegiatan yang memerlukan anggaran</b> dengan lebih rinci.</p>
+              <p>- Informasi di dalam lembar ini nantinya dapat menjadi rujukan saat Satuan Pendidikan <b>memasukkan rencana kegiatan dan anggaran (RKAS) ke dalam ARKAS</b>.</p>
+              <p>- Anda dapat menyalin Kegiatan Benahi pada <span className="underline">'3. Lembar Kerja RKJP'</span> yang membutuhkan biaya pada tabel di bawah ini.</p>
+              <p>- Untuk melihat seluruh padanan Kegiatan ARKAS yang sesuai dengan Inspirasi Kegiatan Benahi, silakan buka: <a href="https://guru.kemendikdasmen.go.id/artikel/769" target="_blank" rel="noreferrer" className="text-blue-600 underline">https://guru.kemendikdasmen.go.id/artikel/769</a></p>
+              <p>- Untuk melakukan penganggaran yang sesuai dengan perencanaan, Anda dapat mempelajari materi berikut: <a href="https://guru.kemendikdasmen.go.id/artikel/769" target="_blank" rel="noreferrer" className="text-blue-600 underline">https://guru.kemendikdasmen.go.id/artikel/769</a></p>
+            </div>
+            <div className="hidden sm:flex flex-col items-center justify-center p-2 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+              <div className="font-bold text-[11px] text-blue-600 dark:text-blue-400">Identifikasi</div>
+              <div className="font-bold text-[11px] text-amber-600 dark:text-amber-400">Refleksi</div>
+              <div className="font-bold text-[11px] text-emerald-600 dark:text-emerald-400">Benahi</div>
+            </div>
           </div>
 
-          <div className="overflow-x-auto border border-slate-300 dark:border-slate-700 rounded-lg">
+          {/* Exact Template Table */}
+          <div className="overflow-x-auto border border-slate-400 dark:border-slate-600">
             <table className="w-full text-left text-[11px] border-collapse">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-b border-slate-300 dark:border-slate-700">
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center w-10">No</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">Kegiatan Benahi (RKJP)</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">Penjelasan Implementasi</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">Kegiatan ARKAS</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">Uraian Kegiatan ARKAS</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center">Bulan</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center">Jumlah</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center">Satuan</th>
-                  <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-2 text-right">Harga Satuan</th>
-                  <th className="px-3 py-2 text-right">Total</th>
+                <tr className="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold border-b border-slate-400 dark:border-slate-600">
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-2 py-2 text-center w-10 align-top">No</th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-3 py-2 align-top">
+                    <div>Kegiatan Benahi</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Kegiatan benahi dari RKJP yang membutuhkan biaya.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-3 py-2 align-top">
+                    <div>Penjelasan Implementasi Kegiatan</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Rincian kegiatan yang lebih spesifik sebagai turunan dari kegiatan benahi.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-3 py-2 align-top">
+                    <div>Kegiatan ARKAS</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Padanan nama kegiatan di ARKAS.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-3 py-2 align-top">
+                    <div>Uraian Kegiatan ARKAS</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Rincian barang/jasa yang akan dibelanjakan untuk mendukung kegiatan dalam 1 tahun.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-2 py-2 text-center align-top">
+                    <div>Bulan Dianggarkan</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Bulan di mana Anda akan membelanjakan barang/jasa yang diperlukan.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-2 py-2 text-center align-top">
+                    <div>Jumlah</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Jumlah barang/jasa yang akan dibelanjakan dalam 1 tahun.</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-2 py-2 text-center align-top">
+                    <div>Satuan</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Satuan dari jumlah yang telah diisikan (misal: rim, kotak, dll).</div>
+                  </th>
+                  <th className="border-r border-slate-400 dark:border-slate-600 px-3 py-2 text-right align-top">
+                    <div>Harga Satuan</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Harga barang/jasa untuk tiap satuan.</div>
+                  </th>
+                  <th className="px-3 py-2 text-right align-top">
+                    <div>Total</div>
+                    <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Jumlah barang/jasa dikalikan harga satuan.</div>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-300 dark:divide-slate-700">
                 {rkasItems.map((item, idx) => (
                   <tr key={item.id} className="hover:bg-slate-50">
-                    <td className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center">{idx + 1}</td>
-                    <td className="border-r border-slate-300 dark:border-slate-700 px-3 py-2 font-medium">{item.kegiatanBenahi}</td>
+                    <td className="border-r border-slate-300 dark:border-slate-700 px-2 py-2 text-center font-medium">{idx + 1}</td>
+                    <td className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">{item.kegiatanBenahi}</td>
                     <td className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">{item.penjelasanImplementasi}</td>
                     <td className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">{item.kegiatanArkas}</td>
                     <td className="border-r border-slate-300 dark:border-slate-700 px-3 py-2">{item.uraianKegiatanArkas}</td>
@@ -153,16 +192,14 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr className="bg-slate-100 dark:bg-slate-800 font-bold border-t border-slate-300 dark:border-slate-700">
-                  <td colSpan={9} className="px-3 py-3 text-right uppercase">Total Keseluruhan Anggaran:</td>
-                  <td className="px-3 py-3 text-right font-mono text-emerald-700 dark:text-emerald-400">{formatRupiah(totalBudget)}</td>
-                </tr>
-              </tfoot>
             </table>
           </div>
 
-          <div className="flex justify-between pt-12 text-xs">
+          <div className="text-center italic text-xs text-slate-500 dark:text-slate-400 py-1">
+            Silahkan tambahkan baris sesuai kebutuhan
+          </div>
+
+          <div className="flex justify-between pt-8 text-xs">
             <div className="text-center space-y-12">
               <p>Mengetahui,<br />Kepala {SCHOOL_INFO.name}</p>
               <p className="font-bold underline">( _______________________ )<br />NIP. ....................................</p>

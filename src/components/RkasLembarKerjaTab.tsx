@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RkasItem, SCHOOL_INFO } from '../data/rkasData';
-import { Plus, Trash2, Edit3, Printer, RotateCcw, FileText, Search } from 'lucide-react';
+import { Plus, Trash2, Edit3, Printer, RotateCcw, Search } from 'lucide-react';
 
 interface RkasLembarKerjaTabProps {
   rkasItems: RkasItem[];
@@ -130,7 +130,7 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
             Lembar Kerja Rancangan ARKAS (BOS Reguler)
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Rujukan Rencana Kegiatan & Anggaran Sekolah Berdasarkan Rapor Pendidikan
+            Format resmi sesuai pedoman Rapor Pendidikan & ARKAS Kemendikbudristek
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
             className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition border border-slate-700"
           >
             <Printer className="w-4 h-4" />
-            <span>Cetak / Format Resmi</span>
+            <span>Cetak / Format Resmi (F4 Landscape)</span>
           </button>
 
           <button
@@ -196,26 +196,72 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
         </div>
       </div>
 
-      {/* Spreadsheet Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase font-bold tracking-wider border-b border-slate-200 dark:border-slate-700">
+      {/* Official Template Card Container */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-6">
+        {/* Template Header Info matching screenshot */}
+        <div className="border-b pb-4 border-slate-200 dark:border-slate-800 flex items-start justify-between">
+          <div className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+            <div className="font-extrabold text-base underline uppercase text-slate-900 dark:text-white mb-2">
+              LEMBAR KERJA RANCANGAN ARKAS
+            </div>
+            <p>- Lembar ini digunakan untuk membantu Satuan Pendidikan merencanakan penggunaan <b>kegiatan yang memerlukan anggaran</b> dengan lebih rinci.</p>
+            <p>- Informasi di dalam lembar ini nantinya dapat menjadi rujukan saat Satuan Pendidikan <b>memasukkan rencana kegiatan dan anggaran (RKAS) ke dalam ARKAS</b>.</p>
+            <p>- Anda dapat menyalin Kegiatan Benahi pada <span className="underline">'3. Lembar Kerja RKJP'</span> yang membutuhkan biaya pada tabel di bawah ini.</p>
+            <p>- Untuk melihat seluruh padanan Kegiatan ARKAS yang sesuai dengan Inspirasi Kegiatan Benahi, silakan buka: <a href="https://guru.kemendikdasmen.go.id/artikel/769" target="_blank" rel="noreferrer" className="text-blue-600 underline">https://guru.kemendikdasmen.go.id/artikel/769</a></p>
+          </div>
+          <div className="hidden sm:flex flex-col items-center justify-center p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+            <div className="font-bold text-xs text-blue-600 dark:text-blue-400">Identifikasi</div>
+            <div className="font-bold text-xs text-amber-600 dark:text-amber-400">Refleksi</div>
+            <div className="font-bold text-xs text-emerald-600 dark:text-emerald-400">Benahi</div>
+          </div>
+        </div>
+
+        {/* Spreadsheet Table matching exact template */}
+        <div className="overflow-x-auto border border-slate-300 dark:border-slate-700 rounded-xl">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead className="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold border-b border-slate-300 dark:border-slate-700">
               <tr>
-                <th className="px-3 py-3.5 text-center w-12">No</th>
-                <th className="px-4 py-3.5 min-w-[200px]">Kegiatan Benahi (RKJP)</th>
-                <th className="px-4 py-3.5 min-w-[200px]">Penjelasan Implementasi</th>
-                <th className="px-4 py-3.5 min-w-[180px]">Kegiatan ARKAS</th>
-                <th className="px-4 py-3.5 min-w-[200px]">Uraian Kegiatan / Belanja</th>
-                <th className="px-3 py-3.5 text-center w-28">Bulan</th>
-                <th className="px-3 py-3.5 text-center w-16">Jml</th>
-                <th className="px-3 py-3.5 text-center w-20">Satuan</th>
-                <th className="px-4 py-3.5 text-right w-28">Harga Satuan</th>
-                <th className="px-4 py-3.5 text-right w-32">Total (Rp)</th>
-                <th className="px-3 py-3.5 text-center w-20">Aksi</th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-3 text-center w-12 align-top">No</th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 min-w-[200px] align-top">
+                  <div>Kegiatan Benahi</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Kegiatan benahi dari RKJP yang membutuhkan biaya.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 min-w-[200px] align-top">
+                  <div>Penjelasan Implementasi Kegiatan</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Rincian kegiatan yang lebih spesifik sebagai turunan dari kegiatan benahi.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 min-w-[180px] align-top">
+                  <div>Kegiatan ARKAS</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Padanan nama kegiatan di ARKAS.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 min-w-[200px] align-top">
+                  <div>Uraian Kegiatan ARKAS</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Rincian barang/jasa yang akan dibelanjakan untuk mendukung kegiatan dalam 1 tahun.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-3 text-center w-28 align-top">
+                  <div>Bulan Dianggarkan</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Bulan di mana Anda akan membelanjakan barang/jasa yang diperlukan.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-3 text-center w-20 align-top">
+                  <div>Jumlah</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Jumlah barang/jasa yang akan dibelanjakan dalam 1 tahun.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-3 py-3 text-center w-24 align-top">
+                  <div>Satuan</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Satuan dari jumlah yang telah diisikan (misal: rim, kotak, dll).</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 text-right w-32 align-top">
+                  <div>Harga Satuan</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Harga barang/jasa untuk tiap satuan.</div>
+                </th>
+                <th className="border-r border-slate-300 dark:border-slate-700 px-4 py-3 text-right w-32 align-top">
+                  <div>Total</div>
+                  <div className="text-[10px] font-normal italic text-slate-600 dark:text-slate-400 mt-0.5">Jumlah barang/jasa dikalikan harga satuan.</div>
+                </th>
+                <th className="px-3 py-3 text-center w-20 align-top">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filteredItems.length === 0 ? (
                 <tr>
                   <td colSpan={11} className="text-center py-12 text-slate-400">
@@ -225,37 +271,37 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
               ) : (
                 filteredItems.map((item, idx) => (
                   <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition">
-                    <td className="px-3 py-4 text-center font-bold text-slate-500">{idx + 1}</td>
-                    <td className="px-4 py-4 text-slate-800 dark:text-slate-200 font-medium">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-3 py-4 text-center font-bold text-slate-500">{idx + 1}</td>
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-slate-800 dark:text-slate-200 font-medium">
                       {item.kegiatanBenahi}
                       <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-semibold">
-                        {item.kategori}
+                        Kategori: {item.kategori}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-slate-600 dark:text-slate-300">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-slate-600 dark:text-slate-300">
                       {item.penjelasanImplementasi}
                     </td>
-                    <td className="px-4 py-4 text-slate-800 dark:text-slate-200 font-medium">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-slate-800 dark:text-slate-200 font-medium">
                       {item.kegiatanArkas}
                     </td>
-                    <td className="px-4 py-4 text-slate-600 dark:text-slate-300">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-slate-600 dark:text-slate-300">
                       {item.uraianKegiatanArkas}
                     </td>
-                    <td className="px-3 py-4 text-center">
-                      <span className="bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 px-2 py-1 rounded-md text-[11px] font-semibold">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-3 py-4 text-center">
+                      <span className="bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 px-2.5 py-1 rounded-md text-[11px] font-semibold">
                         {item.bulanDianggarkan}
                       </span>
                     </td>
-                    <td className="px-3 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-3 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">
                       {item.jumlah}
                     </td>
-                    <td className="px-3 py-4 text-center text-slate-500 dark:text-slate-400">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-3 py-4 text-center text-slate-500 dark:text-slate-400">
                       {item.satuan}
                     </td>
-                    <td className="px-4 py-4 text-right text-slate-600 dark:text-slate-300 font-mono">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-right text-slate-600 dark:text-slate-300 font-mono">
                       {formatRupiah(item.hargaSatuan)}
                     </td>
-                    <td className="px-4 py-4 text-right font-bold text-slate-900 dark:text-white font-mono text-emerald-600 dark:text-emerald-400">
+                    <td className="border-r border-slate-200 dark:border-slate-800 px-4 py-4 text-right font-bold text-slate-900 dark:text-white font-mono text-emerald-600 dark:text-emerald-400">
                       {formatRupiah(item.total)}
                     </td>
                     <td className="px-3 py-4 text-center">
@@ -284,18 +330,22 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
                 ))
               )}
             </tbody>
-            <tfoot className="bg-slate-50 dark:bg-slate-800 font-bold border-t border-slate-200 dark:border-slate-700">
+            <tfoot className="bg-slate-100 dark:bg-slate-800 font-bold border-t border-slate-300 dark:border-slate-700">
               <tr>
-                <td colSpan={9} className="px-4 py-4 text-right uppercase text-slate-700 dark:text-slate-300">
+                <td colSpan={9} className="px-4 py-3.5 text-right uppercase text-slate-800 dark:text-slate-200">
                   Total Anggaran Keseluruhan:
                 </td>
-                <td className="px-4 py-4 text-right text-sm text-emerald-600 dark:text-emerald-400 font-mono">
+                <td className="px-4 py-3.5 text-right text-sm text-emerald-600 dark:text-emerald-400 font-mono">
                   {formatRupiah(totalBudget)}
                 </td>
                 <td></td>
               </tr>
             </tfoot>
           </table>
+        </div>
+
+        <div className="text-center italic text-xs text-slate-500 dark:text-slate-400">
+          Silahkan tambahkan baris sesuai kebutuhan
         </div>
       </div>
 
@@ -345,12 +395,12 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Kegiatan Benahi (RKJP)
+                  Kegiatan Benahi
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Contoh: Penyediaan muatan wajib bahasa daerah..."
+                  placeholder="Kegiatan benahi dari RKJP yang membutuhkan biaya..."
                   value={formData.kegiatanBenahi}
                   onChange={(e) => setFormData({ ...formData, kegiatanBenahi: e.target.value })}
                   className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
@@ -364,7 +414,7 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="Contoh: Diskusi kelompok guru dan penyusunan modul..."
+                  placeholder="Rincian kegiatan yang lebih spesifik sebagai turunan..."
                   value={formData.penjelasanImplementasi}
                   onChange={(e) => setFormData({ ...formData, penjelasanImplementasi: e.target.value })}
                   className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
@@ -373,12 +423,12 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Kegiatan ARKAS (Padanan Resmi)
+                  Kegiatan ARKAS
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Contoh: Penyusunan Kurikulum / Peningkatan Kompetensi Guru..."
+                  placeholder="Padanan nama kegiatan di ARKAS..."
                   value={formData.kegiatanArkas}
                   onChange={(e) => setFormData({ ...formData, kegiatanArkas: e.target.value })}
                   className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
@@ -387,12 +437,12 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Uraian Kegiatan / Rincian Barang & Jasa
+                  Uraian Kegiatan ARKAS
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="Contoh: Honorarium Narasumber & ATK Penyusunan..."
+                  placeholder="Rincian barang/jasa yang akan dibelanjakan..."
                   value={formData.uraianKegiatanArkas}
                   onChange={(e) => setFormData({ ...formData, uraianKegiatanArkas: e.target.value })}
                   className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
@@ -402,7 +452,7 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Jumlah Volume
+                    Jumlah (Volume)
                   </label>
                   <input
                     type="number"
@@ -421,7 +471,7 @@ export const RkasLembarKerjaTab: React.FC<RkasLembarKerjaTabProps> = ({
                   <input
                     type="text"
                     required
-                    placeholder="rim, kotak, paket, orang/hari"
+                    placeholder="rim, kotak, orang/hari, paket"
                     value={formData.satuan}
                     onChange={(e) => setFormData({ ...formData, satuan: e.target.value })}
                     className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
