@@ -52,12 +52,36 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-8 max-h-[90vh] flex flex-col">
+      {/* Print CSS Injection for F4 Landscape & 1.25cm Margins */}
+      <style>{`
+        @media print {
+          @page {
+            size: 330mm 210mm landscape;
+            margin: 1.25cm;
+          }
+          body {
+            background: white !important;
+            color: black !important;
+          }
+          .no-print {
+            display: none !important;
+          }
+          .print-container {
+            width: 100% !important;
+            max-width: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+          }
+        }
+      `}</style>
+
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-8 max-h-[90vh] flex flex-col print-container">
         {/* Modal Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 no-print">
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-              Pratinjau Lembar Kerja Rancangan ARKAS Resmi
+              Pratinjau Lembar Kerja Rancangan ARKAS (F4 Landscape - Margin 1.25 cm)
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {SCHOOL_INFO.name} — NPSN: {SCHOOL_INFO.npsn} (Tahun Anggaran 2027)
@@ -76,7 +100,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({ isOpen, onClose, rkasIte
               className="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow transition"
             >
               <Printer className="w-4 h-4" />
-              <span>Cetak Dokumen</span>
+              <span>Cetak F4 Landscape</span>
             </button>
             <button
               onClick={onClose}
